@@ -1,7 +1,7 @@
 name: Radar external timer
 
 # 三层目的：
-#   1) ai-news-radar-v2 是 fork，GitHub 对 fork 的 schedule 限流（实测 24 个整点只命中 1 次）；
+#   1) ai-news-radar 是 fork，GitHub 对 fork 的 schedule 限流（实测 24 个整点只命中 1 次）；
 #      本账号的非 fork 仓库 schedule 同样 0 命中——**schedule 只能当装饰，不能当保底**。
 #   2) 一次触发就在 job 内自循环 ~5.3h，结束时派自己一次 → 链式永续。
 #   3) 每拍顺便检查"兄弟定时器"是否还活着，死了就把它拉起来 → 两条独立链互保，
@@ -33,7 +33,7 @@ concurrency:
 env:
   SELF_REPO: Jackliu-teadrinker/radar-timer
   PEER_REPO: Jackliu-teadrinker/radar-timer-b
-  RADAR_REPO: Jackliu-teadrinker/ai-news-radar-v2  # 2026-12-07 迁移：fork→独立仓
+  RADAR_REPO: Jackliu-teadrinker/ai-news-radar  # 2026-12-07 已脱离 fork（仓库名沿用 ai-news-radar）
 
 jobs:
   loop:
@@ -99,8 +99,8 @@ jobs:
           def freshness():
               age, gen = 9999.0, None
               for url, label in ((
-                  "https://jackliu-teadrinker.github.io/ai-news-radar-v2/data/days/index.json", "days-index"), (
-                  "https://jackliu-teadrinker.github.io/ai-news-radar-v2/data/latest-24h-min.json", "24h-min")):
+                  "https://jackliu-teadrinker.github.io/ai-news-radar/data/days/index.json", "days-index"), (
+                  "https://jackliu-teadrinker.github.io/ai-news-radar/data/latest-24h-min.json", "24h-min")):
                   try:
                       d = json.loads(get(url + f"?cb={int(time.time())}"))
                       g_at = d.get("generated_at")
